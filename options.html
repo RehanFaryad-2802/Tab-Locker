@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Domain Password Locker Options</title>
+  <link rel="stylesheet" href="styles/theme1.css" id="theme-style">
+  <style>
+    .tab {
+      overflow: hidden;
+      border: 1px solid #ccc;
+      background-color: var(--tab-bg);
+    }
+    .tab button {
+      background-color: inherit;
+      float: left;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      transition: 0.3s;
+      color: var(--text-color);
+    }
+    .tab button:hover {
+      background-color: var(--tab-hover);
+    }
+    .tab button.active {
+      background-color: var(--tab-active);
+    }
+    .tabcontent {
+      display: none;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-top: none;
+      animation: fadeEffect 1s;
+    }
+    @keyframes fadeEffect {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .domain-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    .domain-table th,
+    .domain-table td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+    }
+    .domain-table th {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    .domain-table tr:nth-child(even) {
+      background-color: var(--input-bg);
+    }
+    .password-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .password-text {
+      flex: 1;
+    }
+    .eye-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-color);
+    }
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+    }
+    .edit-btn, .delete-btn {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .edit-btn {
+      background: var(--primary-color);
+      color: white;
+    }
+    .delete-btn {
+      background: var(--danger-color);
+      color: white;
+    }
+    .search-container {
+      margin-bottom: 20px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      background: var(--input-bg);
+      color: var(--text-color);
+    }
+    .password-input-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-input-container input {
+      width: 100%;
+      padding-right: 40px;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Domain Password Locker</h1>
+      <p>Secure your domains with passwords</p>
+    </div>
+    
+    <div class="tab">
+      <button class="tablinks active" data-tab="Domains">Domains</button>
+      <button class="tablinks" data-tab="Security">Security Questions</button>
+      <button class="tablinks" data-tab="Themes">Themes</button>
+    </div>
+    
+    <div id="Domains" class="tabcontent" style="display: block;">
+      <div class="search-container">
+        <input type="text" id="domain-search" class="search-input" placeholder="Search domains...">
+      </div>
+      
+      <div class="form-group">
+        <h3>Add New Domain</h3>
+        <input type="text" id="domain-input" placeholder="Enter domain (e.g., example.com)">
+        <div class="password-input-container">
+          <input type="password" id="password-input" placeholder="Enter password">
+          <button type="button" class="password-toggle" id="toggle-password">👁️</button>
+        </div>
+        <button id="add-domain-btn">Add Domain</button>
+      </div>
+      
+      <div class="domain-list">
+        <h3>Protected Domains</h3>
+        <div id="domains-container">
+          <table class="domain-table">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Password</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="domains-table-body">
+              <!-- Domains will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div id="Security" class="tabcontent">
+      <div class="form-group">
+        <h3>Security Questions</h3>
+        <p>Set answers to these questions for password recovery</p>
+        
+        <div id="security-questions-container">
+          <!-- Questions will be populated by JavaScript -->
+        </div>
+        
+        <button id="save-questions-btn">Save Answers</button>
+      </div>
+      
+      <div class="form-group">
+        <h3>Global Password</h3>
+        <p>This password works for all domains if you forget the specific domain password</p>
+        <div class="password-input-container">
+          <input type="password" id="global-password-input" placeholder="Enter global password">
+          <button type="button" class="password-toggle" id="toggle-global-password">👁️</button>
+        </div>
+        <button id="save-global-password-btn">Save Global Password</button>
+      </div>
+    </div>
+    
+    <div id="Themes" class="tabcontent">
+      <div class="form-group">
+        <h3>Select Theme</h3>
+        <div class="theme-options">
+          <div class="theme-option" data-theme="theme1">
+            <div class="theme-preview theme1-preview"></div>
+            <p>Theme 1</p>
+          </div>
+          <div class="theme-option" data-theme="theme2">
+            <div class="theme-preview theme2-preview"></div>
+            <p>Theme 2</p>
+          </div>
+          <div class="theme-option" data-theme="theme3">
+            <div class="theme-preview theme3-preview"></div>
+            <p>Theme 3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Domain Modal -->
+  <div id="edit-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <h3>Edit Domain Password</h3>
+      <div class="form-group">
+        <label>Domain:</label>
+        <input type="text" id="edit-domain-input" readonly>
+      </div>
+      <div class="form-group">
+        <label>New Password:</label>
+        <div class="password-input-container">
+          <input type="password" id="edit-password-input" placeholder="Enter new password">
+          <button type="button" class="password-toggle" id="toggle-edit-password">👁️</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="save-edit-btn">Save Changes</button>
+        <button id="cancel-edit-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>
